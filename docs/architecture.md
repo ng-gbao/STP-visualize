@@ -10,7 +10,7 @@ Active root and designated roles share a transition sequence. Listening and Lear
 
 ## Ethernet and safety
 
-A source host broadcasts without a TTL. Learning and forwarding ports learn the source. Only forwarding ports flood, excluding ingress. Each broadcast tracks repeated host deliveries. MAC flaps count changes of learned ingress. There is no unicast, aging, bandwidth model or VLAN support. Per run limits are 3,000 transmissions and 12,000 pending events. An advance stops at 50,000 callbacks. Very dense topologies or long seeks can hit a guard before settlement. The UI reports a stop. At most 24 markers animate at once. The log displays the latest 80 matches from a rolling buffer of up to 600 entries.
+A source host broadcasts without a TTL. Learning and forwarding ports learn the source. Only forwarding ports flood, excluding ingress. Each broadcast tracks repeated host deliveries. MAC flaps count changes of learned ingress. There is no unicast, aging, bandwidth model or VLAN support. Per run limits are 30,000 transmissions and 12,000 pending events. An advance stops at 50,000 callbacks. Very dense topologies or long seeks can hit a guard before settlement. The UI reports a stop. At most 24 markers animate at once. The log displays the latest 80 matches from a rolling buffer of up to 600 entries.
 
 ## Topology JSON
 

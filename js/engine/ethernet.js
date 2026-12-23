@@ -1,12 +1,15 @@
+export const FRAME_LIMIT = 30_000;
+
 export function broadcast(sim, source) {
-  const { ports, q, stats } = sim;
+  const { q, stats } = sim;
   const delivered = new Set([source]);
   function send(p) {
     if (!p || p.state !== "forwarding" || q.halt) return;
-    if (++stats.sent > 3000) {
-      q.halt = "Frame safety limit (3,000 transmissions). Restart to continue.";
+    if (stats.sent >= FRAME_LIMIT) {
+      q.halt = `Frame safety limit (${FRAME_LIMIT.toLocaleString("en-US")} transmissions). Restart to continue.`;
       return;
     }
+    stats.sent++;
     const epoch = p.epoch;
     q.schedule(10, () => {
       if (p.epoch !== epoch) return;

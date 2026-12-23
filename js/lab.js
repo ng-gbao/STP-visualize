@@ -1,3 +1,4 @@
+import { FRAME_LIMIT } from "./engine/ethernet.js";
 import { Simulation } from "./engine/stp.js";
 import {
   canvas,
@@ -24,7 +25,7 @@ ${canvas}${legend}<div id="lesson"></div>
 <select id="speed" aria-label="Speed">${[0.05, 0.1, 1, 5, 10, 30].map((n) => `<option value="${n}">${n}×</option>`).join("")}</select></div>
 ${steps ? "" : '<div class="bar"><select aria-label="Source" id="host"></select><button id="send">Send broadcast</button><span id="stats"></span></div>'}
 <div id="notice" role="status"></div>
-<details><summary>Simulation limits</summary>Cyan markers show BPDUs. Gold squares show Ethernet frames. 10 ms propagation. Up to 3,000 frame transmissions, 12,000 queued events and 50,000 operations per advance. Last 500–600 events retained. Animation groups up to 24 packets, one marker per link. Frame limits are safety stops, not a TTL. Drag the background to pan.</details></section>
+<details><summary>Simulation limits</summary>Cyan markers show BPDUs. Gold squares show Ethernet frames. 10 ms propagation. Up to ${FRAME_LIMIT.toLocaleString("en-US")} frame transmissions, 12,000 queued events and 50,000 operations per advance. Last 500–600 events retained. Animation groups up to 24 packets, one marker per link. Frame limits are safety stops, not a TTL. Drag the background to pan.</details></section>
 <aside class="panel"><div id="edit"></div><div id="inspect"></div></aside></div>
 <section class="panel log"><div class="bar"><h3>Event log</h3><input id="filter" placeholder="Filter by type or device"></div><div id="rows"></div></section>`;
   $("speed").value = steps ? 5 : toggle ? 0.1 : 1;
