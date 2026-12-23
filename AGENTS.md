@@ -1,0 +1,1 @@
+Use the existing checkout. Do not create worktrees unless requested. Keep runtime static, dependency-free, relative to the Pages subdirectory and in English. Keep the engine DOM-free. Treat ET4230 as read-only. Never interpolate unvalidated input into markup. Update PROJECT_CONTEXT.md with milestone evidence. Run npm test, npm run e2e and npm run build before delivery.
