@@ -38,6 +38,13 @@ test("storm bounded, tree delivers once", () => {
     assert.equal(s.stats.duplicates > 0, !stp);
   }
 });
+test("triangle storm stops at exactly 30,000 transmissions", () => {
+  const sim = new Simulation({ ...preset("Triangle"), stp: false });
+  sim.send("h1");
+  sim.q.run(180000);
+  assert.equal(sim.stats.sent, 30_000);
+  assert.match(sim.q.halt, /Frame safety limit \(30,000 transmissions\)/);
+});
 test("invalid links and timers", () => {
   let m = preset();
   m.links.push(m.links[0]);
