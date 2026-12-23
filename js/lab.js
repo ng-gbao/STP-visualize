@@ -16,7 +16,7 @@ ${steps?'':'<div class="bar"><select aria-label="Source" id="host"></select><but
 <details><summary>Simulation limits</summary>10 ms propagation. Up to 3,000 frame transmissions, 12,000 queued events and 50,000 operations per advance. Last 500–600 events retained. Animation groups up to 24 packets, one marker per link. Frame limits are safety stops, not a TTL. Drag the background to pan.</details></section>
 <aside class="panel"><div id="edit"></div><div id="inspect"></div></aside></div>
 <section class="panel log"><div class="bar"><h3>Event log</h3><input id="filter" placeholder="Filter by type or device"></div><div id="rows"></div></section>`
-$('speed').value=steps?5:toggle?.call?0.1:1
+$('speed').value=steps?5:toggle?0.1:1
 if(toggle){$('shape').value=shape;$('shape').onchange=e=>toggle(e.target.value,model.stp);$('toggle').onclick=()=>toggle(shape,!model.stp)}
 function pause(){clearInterval(interval);interval=null;$('play').textContent='Play'}
 function play(){if(interval)return pause()
@@ -54,7 +54,7 @@ $('filter').oninput=log;$('play').onclick=play
 $('timeline').oninput=e=>seek(+e.target.value)
 $('previous').onclick=()=>seek(steps?steps.findLast(([t])=>t<s.now)?.[0]||0:Math.max(0,s.now-10))
 $('step').onclick=()=>{pause();advance(Math.min(limit,steps?steps.find(([t])=>t>s.now)?.[0]||limit:s.q.items[0]?.t??s.now+10));edit()}
-$('reset').onclick=()=>{if(editor){base=structuredClone(s.model);actions=[]}seek(0)}
+$('reset').onclick=()=>{if(editor){editor.save(s.model);base=structuredClone(s.model);actions=[]}seek(0)}
 if(!steps){
 let hosts=model.nodes.filter(n=>n.id[0]==='h')
 $('host').innerHTML=hosts.map(n=>'<option>'+n.id+'</option>').join('')
